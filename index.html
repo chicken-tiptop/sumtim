@@ -99,7 +99,7 @@ var qrisStr=store.get('STARLIGHT_QRIS_STR')||'';
 function setStatus(m){var el=document.getElementById('status-db');if(!el)return;if(m=='online'){el.innerHTML='🟢 Cloud Online - QRIS Statis Ready';el.style.background='#dcfce7';el.style.color='#166534'}else{el.innerHTML='🟠 Offline';el.style.background='#fff7ed';el.style.color='#c2410c'}}
 function setLogo(src){document.querySelectorAll('.logo-box').forEach(function(b){b.innerHTML='';if(src){var im=document.createElement('img');im.src=src;im.style.width='100%';im.style.height='100%';im.style.objectFit='cover';b.appendChild(im)}else{b.textContent='🐔'}})}
 function logoMsg(t,bad){var el=document.getElementById('logoMsg');if(el){el.style.color=bad?'#ef4444':'#16a34a';el.textContent=t}}
-function simpanLogo(dataUrl){logoData=dataUrl;store.set('V20_logo',dataUrl);setLogo(dataUrl);var p=db.collection('settings').doc('logo').set({data:[STRIPPED] tersimpan!',false)});p.catch(function(){logoMsg('Lokal aja',true)})}
+function simpanLogo(dataUrl){logoData=dataUrl;store.set('V20_logo',dataUrl);setLogo(dataUrl);var o={};o.data=dataUrl;db.collection('settings').doc('logo').set(o).then(function(){logoMsg('Logo tersimpan',false)}).catch(function(){logoMsg('Lokal aja',true)})}
 function hapusLogo(){if(!confirm('Logo bawaan?'))return;logoData='';store.del('V20_logo');setLogo('');db.collection('settings').doc('logo').delete().catch(function(){})}
 function initLogo(){var dz=document.getElementById('dropzone'),fi=document.getElementById('logoFile');if(!dz)return;dz.onclick=function(){fi.click()};fi.onchange=function(){var f=fi.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){simpanLogo(e.target.result)};r.readAsDataURL(f)};if(logoData)setLogo(logoData)}
 initLogo();
