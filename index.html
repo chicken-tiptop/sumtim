@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ea580c">
-<title>CHICKEN TIPTOP - ONLINE + QRIS STATIS</title>
+<title>CHICKEN TIPTOP - QRIS STATIS</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:sans-serif;background:#fff9f5;padding-bottom:90px}
 .header{background:#ea580c;color:white;padding:14px;border-radius:0 0 18px 18px;position:sticky;top:0;z-index:20}
@@ -15,235 +15,139 @@
 .logo-mini{width:32px;height:32px;border-radius:50%;border:2px solid #fed7aa;background:#fff7ed;display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden}
 .logo-prev{width:54px;height:54px;border-radius:50%;border:2px solid #fed7aa;background:#fff7ed;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}
 .dropzone{display:flex;align-items:center;gap:10px;margin-top:8px;padding:12px;border:2px dashed #93c5fd;border-radius:12px;background:#eff6ff;font-size:12px;color:#1e3a8a;cursor:pointer}
-.dropzone.over{background:#dbeafe;border-color:#2563eb}
 .btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:7px}
-.btn-orange{background:#ea580c;color:white} .btn-dark{background:#1e293b;color:white} .btn-green{background:#22c55e;color:white} .btn-wa{background:#25d366;color:white} .btn-blue{background:#0ea5e9;color:white}
-.cats{display:flex;gap:6px;overflow:auto;padding:10px} .cat{padding:8px 14px;border-radius:18px;border:1px solid #fed7aa;background:white;color:#ea580c;font-weight:bold;font-size:12px;white-space:nowrap;cursor:pointer} .cat.active{background:#ea580c;color:white}
+.btn-orange{background:#ea580c;color:white}.btn-dark{background:#1e293b;color:white}.btn-green{background:#22c55e;color:white}.btn-wa{background:#25d366;color:white}.btn-blue{background:#0ea5e9;color:white}
+.cats{display:flex;gap:6px;overflow:auto;padding:10px}.cat{padding:8px 14px;border-radius:18px;border:1px solid #fed7aa;background:white;color:#ea580c;font-weight:bold;font-size:12px;white-space:nowrap;cursor:pointer}.cat.active{background:#ea580c;color:white}
 .menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:8px}
 .card{background:white;border-radius:12px;padding:8px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.07);border:1px solid #ffedd5;cursor:pointer;position:relative}
-.card.habiss{opacity:.4;pointer-events:none} .card .emoji{font-size:26px;height:55px;display:flex;align-items:center;justify-content:center;background:#fff7ed;border-radius:8px}
-.cart-bar{position:fixed;bottom:10px;left:10px;right:10px;max-width:500px;margin:0 auto;background:white;border:2px solid #fed7aa;border-radius:14px;padding:10px;display:none;justify-content:space-between;align-items:center;z-index:20;cursor:pointer} .cart-bar.show{display:flex}
-.detail-sheet{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;background:white;border-radius:16px 16px 0 0;z-index:30;padding:14px;display:none;max-height:90vh;overflow:auto} .detail-sheet.open{display:block} .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:25;display:none} .overlay.open{display:block}
+.card.habiss{opacity:.4;pointer-events:none}.card .emoji{font-size:26px;height:55px;display:flex;align-items:center;justify-content:center;background:#fff7ed;border-radius:8px}
+.cart-bar{position:fixed;bottom:10px;left:10px;right:10px;max-width:500px;margin:0 auto;background:white;border:2px solid #fed7aa;border-radius:14px;padding:10px;display:none;justify-content:space-between;align-items:center;z-index:20;cursor:pointer}.cart-bar.show{display:flex}
+.detail-sheet{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;background:white;border-radius:16px 16px 0 0;z-index:30;padding:14px;display:none;max-height:90vh;overflow:auto}.detail-sheet.open{display:block}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:25;display:none}.overlay.open{display:block}
 .admin-box{margin:10px;padding:12px;background:white;border-radius:14px;border:2px solid #ea580c}
-.filter{padding:6px 12px;border-radius:16px;border:1px solid #fed7aa;background:white;color:#ea580c;font-weight:bold;font-size:10px;cursor:pointer} .filter.active{background:#ea580c;color:white}
+.filter{padding:6px 12px;border-radius:16px;border:1px solid #fed7aa;background:white;color:#ea580c;font-weight:bold;font-size:10px;cursor:pointer}.filter.active{background:#ea580c;color:white}
 input,select{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;margin:4px 0;font-size:16px}
 .cart-btn{width:28px;height:28px;border-radius:8px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center}
-#pinBox{display:none} #pinMsg{color:#ef4444;font-size:11px;font-weight:bold;min-height:14px} #logoMsg,#qrisMsg{font-size:11px;font-weight:bold;min-height:14px;margin-top:6px}
+#pinBox{display:none}#pinMsg{color:#ef4444;font-size:11px;font-weight:bold;min-height:14px}#logoMsg,#qrisMsg{font-size:11px;font-weight:bold;min-height:14px;margin-top:6px}
 .qris-box{background:#f0f9ff;border:2px dashed #0ea5e9;border-radius:14px;padding:12px;text-align:center;margin-top:10px}
-div[class*="netlify"],a[href*="netlify"]{display:none!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
-<div id="login-page" class="login-wrap">
-<div class="loginBox">
-<div class="logo logo-box" id="logoBox">🐔</div>
-<h2>CHICKEN TIPTOP</h2>
-<p style="font-size:11px;color:gray">Kasir Cloud v4 + QRIS STATIS</p>
+<div id="login-page" class="login-wrap"><div class="loginBox">
+<div class="logo logo-box">🐔</div><h2>CHICKEN TIPTOP</h2>
+<p style="font-size:11px;color:gray">Kasir Cloud + QRIS STATIS</p>
 <div id="status-db" style="background:#fef9c3;color:#854d0e;padding:8px;border-radius:8px;margin:10px 0;font-size:12px;font-weight:bold">🟡 Menghubungkan ke Cloud...</div>
 <button class="btn btn-orange" onclick="masukKaryawan()">👨‍🍳 MASUK KARYAWAN</button>
 <button class="btn btn-dark" onclick="tampilPin()">🔐 ADMIN</button>
-<form id="pinBox" onsubmit="masukAdmin(event)"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN Admin"><div id="pinMsg"></div><button type="submit" class="btn btn-dark">MASUK ADMIN</button></form>
-</div>
-</div>
+<form id="pinBox" onsubmit="masukAdmin(event)"><input id="pin" type="password" inputmode="numeric" placeholder="PIN Admin"><div id="pinMsg"></div><button type="submit" class="btn btn-dark">MASUK ADMIN</button></form>
+</div></div>
 
 <div id="app" style="display:none;max-width:520px;margin:0 auto">
 <div class="header"><div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:8px"><div class="logo-mini logo-box">🐔</div><b id="role-text">👑 ADMIN</b></div><button onclick="doLogout()" style="background:white;color:#ea580c;border:none;padding:6px 12px;border-radius:10px;font-weight:bold;font-size:11px">LOGOUT</button></div><div id="dev-text" style="font-size:10px"></div></div>
 <div class="cats" id="catBox"></div><div class="menu" id="menuBox"></div>
 <div id="adminPanel" style="display:none">
-
-<div class="admin-box" style="border-color:#0ea5e9;background:#f0f9ff">
-<b>📱 QRIS STATIS - SETUP SEKALI</b>
-<p style="font-size:9px;color:gray">Paste STRING panjang QRIS DANA kamu, auto-sync ke semua HP karyawan. Scan QRIS kamu pakai Google Lens -> Copy Text 000201...</p>
-<input id="qrisStrInput" placeholder="Paste 000201010211... disini (panjang)" style="font-size:11px">
-<button class="btn btn-blue" onclick="simpanQrisStr()">💾 SIMPAN STRING QRIS - SYNC CLOUD</button>
-<div id="qrisMsg"></div>
-<p style="font-size:9px;color:gray;margin-top:4px">Status: <b id="qrisStatus">Belum diset</b></p>
-</div>
-
-<div class="admin-box" style="border-color:#3b82f6;background:#f0f9ff">
-<b>🖼️ LOGO TOKO</b><p style="font-size:9px;color:gray">Logo sinkron ke semua HP</p>
-<div class="dropzone" id="dropzone"><div class="logo-prev logo-box">🐔</div><div>📥 <b>Tap untuk ganti logo</b></div></div>
-<input type="file" id="logoFile" accept="image/*" style="display:none">
-<button class="btn btn-dark" onclick="hapusLogo()" style="background:#fee2e2;color:#b91c1c">↩️ Logo Bawaan</button><div id="logoMsg"></div>
-</div>
-
-<div class="admin-box" style="border-color:#f59e0b;background:#fffbeb">
-<b>🔐 GANTI PIN ADMIN</b>
-<div style="display:flex;gap:6px;margin-top:6px"><input id="newPinInput" type="text" inputmode="numeric" placeholder="PIN baru" style="flex:1"><button class="btn btn-dark" onclick="gantiPinDariInput()" style="width:auto;margin:0;padding:9px 14px">GANTI</button></div>
-<p style="font-size:9px;color:gray;margin-top:4px">PIN sekarang: <b id="pinSekarang">0405</b></p>
-</div>
-
-<div class="admin-box" style="background:#fff7ed">
-<div style="display:flex;justify-content:space-between;align-items:center"><b>📅 HISTORI & LAPORAN</b><button class="btn btn-wa" style="width:auto;margin:0;padding:6px 12px;font-size:11px" onclick="kirimLaporanWA()">📤 WA</button></div>
+<div class="admin-box" style="border-color:#0ea5e9;background:#f0f9ff"><b>📱 QRIS STATIS</b><p style="font-size:9px;color:gray">Paste string 000201... dari Google Lens</p><input id="qrisStrInput" placeholder="Paste 000201010211..." style="font-size:11px"><button class="btn btn-blue" onclick="simpanQrisStr()">💾 SIMPAN QRIS</button><div id="qrisMsg"></div><p style="font-size:9px">Status: <b id="qrisStatus">Belum diset</b></p></div>
+<div class="admin-box" style="border-color:#3b82f6;background:#f0f9ff"><b>🖼️ LOGO TOKO</b><div class="dropzone" id="dropzone"><div class="logo-prev logo-box">🐔</div><div>📥 <b>Tap untuk ganti logo</b></div></div><input type="file" id="logoFile" accept="image/*" style="display:none"><button class="btn btn-dark" onclick="hapusLogo()" style="background:#fee2e2;color:#b91c1c">↩️ Logo Bawaan</button><div id="logoMsg"></div></div>
+<div class="admin-box" style="border-color:#f59e0b;background:#fffbeb"><b>🔐 GANTI PIN</b><div style="display:flex;gap:6px"><input id="newPinInput" inputmode="numeric" placeholder="PIN baru" style="flex:1"><button class="btn btn-dark" onclick="gantiPin()" style="width:auto;margin:0;padding:9px 14px">GANTI</button></div><p style="font-size:9px">PIN sekarang: <b id="pinSekarang">0405</b></p></div>
+<div class="admin-box" style="background:#fff7ed"><div style="display:flex;justify-content:space-between"><b>📅 HISTORI</b><button class="btn btn-wa" style="width:auto;margin:0;padding:6px 12px;font-size:11px" onclick="kirimWA()">📤 WA</button></div>
 <div style="display:flex;gap:6px;margin:8px 0"><div style="flex:1;background:white;padding:6px;border-radius:8px;text-align:center"><small>HARI INI</small><br><b id="dash-hari" style="color:#ea580c">Rp 0</b><br><small id="dash-count">0 trx</small></div><div style="flex:1;background:#f0fdf4;padding:6px;border-radius:8px;text-align:center"><small>FILTER</small><br><b id="dash-filter" style="color:green">Rp 0</b></div></div>
-<div style="display:flex;gap:5px;overflow:auto;margin:8px 0">
-<button class="filter active" id="ff-hari_ini" onclick="setFilter('hari_ini')">Hari Ini</button><button class="filter" id="ff-kemarin" onclick="setFilter('kemarin')">Kemarin</button><button class="filter" id="ff-7_hari" onclick="setFilter('7_hari')">7 Hari</button><button class="filter" id="ff-semua" onclick="setFilter('semua')">Semua</button>
-</div><div id="historiList"></div>
+<div style="display:flex;gap:5px;overflow:auto;margin:8px 0"><button class="filter active" id="ff-hari_ini" onclick="setFilter('hari_ini')">Hari Ini</button><button class="filter" id="ff-kemarin" onclick="setFilter('kemarin')">Kemarin</button><button class="filter" id="ff-7_hari" onclick="setFilter('7_hari')">7 Hari</button><button class="filter" id="ff-semua" onclick="setFilter('semua')">Semua</button></div><div id="historiList"></div></div>
+<div class="admin-box" style="border-color:#22c55e"><b>📦 KELOLA MENU</b><div style="margin-top:10px;padding:10px;background:#f8fafc;border-radius:10px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input id="nm" placeholder="Nama Menu"><input id="hrg" type="number" placeholder="Harga"><input id="stk" type="number" placeholder="Stok" value="50"><input id="ico" placeholder="Icon 🍗"></div><select id="kat"><option value="minuman">🥤 Minuman</option><option value="makanan">🥟 Makanan</option></select><button class="btn btn-orange" onclick="tambah()">+ Tambah Menu</button></div><div id="stokList" style="margin-top:10px"></div><div style="display:flex;gap:6px"><button class="btn btn-green" onclick="resetAll()" style="flex:1">Reset Stok 50</button><button class="btn btn-dark" onclick="hapusHistori()" style="flex:1">Hapus Histori</button></div></div>
+</div>
+<div id="karyawanBox" style="margin:10px;padding:10px;background:white;border-radius:12px;display:none"><center><small>KARYAWAN - QRIS STATIS</small><br><small style="color:#0ea5e9" id="karyawanQrisInfo">Kedai Starlight</small></center></div>
 </div>
 
-<div class="admin-box" style="border-color:#22c55e">
-<b>📦 KELOLA MENU</b>
-<div style="margin-top:10px;padding:10px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input id="nm" placeholder="Nama Menu"><input id="hrg" type="number" placeholder="Harga"><input id="stk" type="number" placeholder="Stok" value="50"><input id="ico" placeholder="Icon 🍗"></div>
-<select id="kat"><option value="minuman">🥤 Minuman</option><option value="makanan">🥟 Makanan</option></select>
-<button class="btn btn-orange" onclick="tambah()">+ Tambah Menu</button>
-</div>
-<div id="stokList" style="margin-top:10px"></div>
-<div style="display:flex;gap:6px;margin-top:10px"><button class="btn btn-green" onclick="resetAll()" style="flex:1">Reset Stok 50</button><button class="btn btn-dark" onclick="hapusHistori()" style="flex:1">Hapus Histori</button></div>
-</div>
-
-</div><div id="karyawanBox" style="margin:10px;padding:10px;background:white;border-radius:12px;display:none"><center><small>KARYAWAN MODE - QRIS STATIS ON</small><br><small style="color:#0ea5e9" id="karyawanQrisInfo">Kedai Starlight</small></center></div></div>
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
 <div class="detail-sheet" id="detailSheet"><div style="display:flex;justify-content:space-between"><b>Keranjang (<span id="cc">0</span>)</b><button onclick="closeCart()" style="background:#fee2e2;color:red;border:none;border-radius:50%;width:24px;height:24px">X</button></div><div id="cartList"></div>
-
-<div style="display:flex;gap:6px;margin-top:8px"><input id="uang" type="text" inputmode="numeric" placeholder="Uang tunai (jika tunai)" style="flex:1" oninput="formatUangInput(this)"><div id="kembalian-box" style="flex:1;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:6px;text-align:center"><small id="kembalian-label">KEMBALIAN</small><br><b id="kembalian">Rp 0</b></div></div>
+<div style="display:flex;gap:6px;margin-top:8px"><input id="uang" type="text" inputmode="numeric" placeholder="Uang tunai" style="flex:1" oninput="formatUang(this)"><div id="kembalian-box" style="flex:1;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:6px;text-align:center"><small id="kembalian-label">KEMBALIAN</small><br><b id="kembalian">Rp 0</b></div></div>
 <button class="btn btn-orange" onclick="uangPas()" style="background:#fff7ed;color:#ea580c;border:1px solid #fed7aa">💵 Uang Pas</button>
 <button class="btn btn-green" onclick="simpan('TUNAI')">✅ SIMPAN TUNAI</button>
-
 <div style="text-align:center;margin:10px 0;font-weight:bold;color:#64748b">ATAU BAYAR QRIS</div>
 <button class="btn btn-blue" onclick="buatQrisStatis()">📱 QRIS STATIS - SCAN</button>
-
-<div id="qris-area" class="qris-box" style="display:none">
-<h3 style="color:#0ea5e9">SCAN QRIS</h3>
-<div id="qrcode" style="display:flex;justify-content:center;margin:10px 0"></div>
-<p style="font-size:18px">Bayar: <b style="color:#ea580c">Rp <span id="nomQRIS">0</span></b></p>
-<p style="font-size:10px">Pembeli scan, lalu ketik nominal manual sesuai total di atas. Sama kayak QRIS print-an.</p>
-<p style="font-size:8px;word-break:break-all;background:#fff;padding:4px;border-radius:6px;margin-top:6px" id="qrisStringView"></p>
-<button class="btn btn-green" onclick="simpan('QRIS')">✅ LUNAS & SIMPAN</button>
-<button class="btn btn-dark" onclick="hideQRIS()" style="background:#e2e8f0;color:#334155">Tutup QRIS</button>
-</div>
-
+<div id="qris-area" class="qris-box" style="display:none"><h3 style="color:#0ea5e9">SCAN QRIS</h3><div id="qrcode" style="display:flex;justify-content:center;margin:10px 0"></div><p style="font-size:18px">Bayar: <b style="color:#ea580c">Rp <span id="nomQRIS">0</span></b></p><p style="font-size:10px">Pembeli scan, ketik nominal manual sesuai total.</p><button class="btn btn-green" onclick="simpan('QRIS')">✅ LUNAS & SIMPAN</button><button class="btn btn-dark" onclick="hideQRIS()" style="background:#e2e8f0;color:#334155">Tutup QRIS</button></div>
 <div id="msg" style="text-align:center;margin-top:8px;font-weight:bold"></div></div>
-<div class="cart-bar" id="cartBar" onclick="openCart()"><div>🛒 <span id="cart-count">0</span> items - <b id="total" style="color:#ea580c">Rp 0</b></div><div style="background:#ea580c;color:white;padding:5px 12px;border-radius:8px">View</div></div>
+<div class="cart-bar" id="cartBar" onclick="openCart()"><div>🛒 <span id="cart-count">0</span> - <b id="total" style="color:#ea580c">Rp 0</b></div><div style="background:#ea580c;color:white;padding:5px 12px;border-radius:8px">View</div></div>
 
 <script>
-const firebaseConfig = { apiKey: "AIzaSyAyH6yxpOICuX0DElNPmmK7xQ2r_845cvo", authDomain: "chicken-tiptop.firebaseapp.com", projectId: "chicken-tiptop", storageBucket: "chicken-tiptop.firebasestorage.app", messagingSenderId: "1091734188404", appId: "1:1091734188404:web:c3f44b910478fceba7bc21", measurementId: "G-HDLNY5RCX9" };
+const firebaseConfig={apiKey:"AIzaSyAyH6yxpOICuX0DElNPmmK7xQ2r_845cvo",authDomain:"chicken-tiptop.firebaseapp.com",projectId:"chicken-tiptop",storageBucket:"chicken-tiptop.firebasestorage.app",messagingSenderId:"1091734188404",appId:"1:1091734188404:web:c3f44b910478fceba7bc21"};
 firebase.initializeApp(firebaseConfig);
-var db = firebase.firestore();
-db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
-var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}},del:function(k){try{localStorage.removeItem(k);}catch(e){}}};
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
-function rp(n){return 'Rp '+(Number(n)||0).toLocaleString('id-ID');}
-function toInt(v,def){var n=parseInt(v,10);return isNaN(n)?(def||0):n;}
-function warn(e){console.warn('Firestore:',e);}
+var db=firebase.firestore();
+db.enablePersistence({synchronizeTabs:true}).catch(function(){});
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function rp(n){return 'Rp '+(Number(n)||0).toLocaleString('id-ID')}
+function toInt(v,d){var n=parseInt(v,10);return isNaN(n)?(d||0):n}
+function warn(e){console.warn(e)}
 var ADMIN_WA='6285864001816';
 var ADMIN_PIN=store.get('V20_pin')||'0405';
 var cart=[],curCat='all',filter='hari_ini',msgTimer=null;
-var device=store.get('V20_device');if(!device){device='HP-'+Math.floor(Math.random()*9000+1000);store.set('V20_device',device);}
-var LOGO_FILES=['logo.png','./logo.png'];
+var device=store.get('V20_device');if(!device){device='HP-'+Math.floor(Math.random()*9000+1000);store.set('V20_device',device)}
 var logoData=store.get('V20_logo')||'';
 var qrisStr=store.get('STARLIGHT_QRIS_STR')||'';
-
-function setStatus(mode){ var el=document.getElementById('status-db');if(!el) return; if(mode=='online'){el.innerHTML='🟢 Cloud Online - QRIS Statis Ready';el.style.background='#dcfce7';el.style.color='#166534';} else if(mode=='offline'){el.innerHTML='🟠 Offline - data di HP';el.style.background='#fff7ed';el.style.color='#c2410c';} else {el.innerHTML='🔴 Cloud Error';el.style.background='#fee2e2';el.style.color='#991b1b';} }
-function setLogo(src){ var boxes=document.querySelectorAll('.logo-box'); for(var i=0;i<boxes.length;i++){ var b=boxes[i];b.innerHTML=''; if(src){var im=document.createElement('img');im.src=src;im.style.width='100%';im.style.height='100%';im.style.objectFit='cover';im.onerror=function(){this.parentNode.textContent='🐔';};b.appendChild(im);}else{b.textContent='🐔';} } }
-function probeLogo(i){ if(logoData){setLogo(logoData);return;} if(i>=LOGO_FILES.length){setLogo('');return;} var im=new Image(); im.onload=function(){ if(!logoData) setLogo(LOGO_FILES[i]); }; im.onerror=function(){ probeLogo(i+1); }; im.src=LOGO_FILES[i]+'?v='+Date.now(); }
-function logoMsg(t,bad){var el=document.getElementById('logoMsg');if(!el) return;el.style.color=bad?'#ef4444':'#16a34a';el.textContent=t;}
-function simpanLogo(dataUrl){ logoData=dataUrl;store.set('V20_logo',dataUrl);setLogo(dataUrl); logoMsg('⏳ Menyimpan logo ke cloud...',false); db.collection('settings').doc('logo').set({data:dataUrl,[STRIPPED] Date().toISOString()}).then(function(){logoMsg('✅ Logo tersimpan di semua HP!',false);}).catch(function(e){warn(e);logoMsg('⚠️ Tersimpan di HP ini aja',true);}); }
-function hapusLogo(){ if(!confirm('Kembalikan logo bawaan?')) return; logoData='';store.del('V20_logo');probeLogo(0); db.collection('settings').doc('logo').delete().catch(()=>{}); logoMsg('✅ Logo bawaan',false); }
-function prosesLogoFile(file){ if(!file.type||file.type.indexOf('image/')!==0){logoMsg('Bukan gambar!',true);return;} if(file.size>5*1024*1024){logoMsg('Maks 5MB!',true);return;} var reader=new FileReader();reader.onload=function(e){simpanLogo(e.target.result);};reader.readAsDataURL(file); }
-function initLogoUI(){ var dz=document.getElementById('dropzone'),fi=document.getElementById('logoFile'); if(!dz||!fi) return; dz.addEventListener('click',function(){fi.click();}); fi.addEventListener('change',function(){if(fi.files&&fi.files[0]) prosesLogoFile(fi.files[0]);fi.value='';}); dz.addEventListener('dragover',function(e){e.preventDefault();dz.classList.add('over');}); dz.addEventListener('dragleave',function(e){e.preventDefault();dz.classList.remove('over');}); dz.addEventListener('drop',function(e){e.preventDefault();dz.classList.remove('over');var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f) prosesLogoFile(f);}); if(logoData) setLogo(logoData); else probeLogo(0); }
-if(document.readyState=='loading'){document.addEventListener('DOMContentLoaded',initLogoUI);}else{initLogoUI();}
-db.collection('settings').doc('logo').onSnapshot(function(doc){ if(doc.exists && doc.data().data){ logoData=doc.data().data;store.set('V20_logo',logoData);setLogo(logoData); } },warn);
-
-// === QRIS STATIS SETUP ===
-function qrisMsg(t,bad){var el=document.getElementById('qrisMsg');if(!el) return;el.style.color=bad?'#ef4444':'#16a34a';el.textContent=t;}
-function updateQrisStatus(){ var el=document.getElementById('qrisStatus'); var el2=document.getElementById('karyawanQrisInfo'); if(qrisStr){ if(el) el.textContent='✅ Aktif - '+qrisStr.substring(0,25)+'...'; if(el2) el2.textContent='QRIS Statis Aktif - Kedai Starlight - '+qrisStr.substring(0,15)+'...'; var inp=document.getElementById('qrisStrInput'); if(inp&&!inp.value) inp.value=qrisStr; } else { if(el) el.textContent='Belum diset'; } }
-function simpanQrisStr(){ var inp=document.getElementById('qrisStrInput'); var v=(inp.value||'').trim().replace(/\s/g,''); if(v.length<100||v.indexOf('000201')!==0){ qrisMsg('String QRIS tidak valid! Harus diawali 000201 dan panjang >100 karakter. Copy dari Lens kepotong?',true); return; } if(v.slice(-8,-4)!=='6304'){ qrisMsg('String QRIS kepotong! Harus diakhiri kode CRC 6304xxxx. Copy ulang yang full.',true); return; } qrisStr=v; store.set('STARLIGHT_QRIS_STR',v); db.collection('settings').doc('qris_str').set({str:v,updated_at:new Date().toISOString()}).then(function(){ qrisMsg('✅ QRIS disimpan & sync ke semua HP!',false); updateQrisStatus(); }).catch(function(e){ qrisMsg('⚠️ Tersimpan lokal, cloud gagal',true); updateQrisStatus(); }); }
-db.collection('settings').doc('qris_str').onSnapshot(function(doc){ if(doc.exists && doc.data().str){ qrisStr=doc.data().str; store.set('STARLIGHT_QRIS_STR',qrisStr); updateQrisStatus(); var inp=document.getElementById('qrisStrInput'); if(inp) inp.value=qrisStr; } },warn);
+function setStatus(m){var el=document.getElementById('status-db');if(!el)return;if(m=='online'){el.innerHTML='🟢 Cloud Online - QRIS Statis Ready';el.style.background='#dcfce7';el.style.color='#166534'}else if(m=='offline'){el.innerHTML='🟠 Offline';el.style.background='#fff7ed';el.style.color='#c2410c'}else{el.innerHTML='🔴 Cloud Error';el.style.background='#fee2e2';el.style.color='#991b1b'}}
+function setLogo(src){document.querySelectorAll('.logo-box').forEach(function(b){b.innerHTML='';if(src){var im=document.createElement('img');im.src=src;im.style.width='100%';im.style.height='100%';im.style.objectFit='cover';b.appendChild(im)}else{b.textContent='🐔'}})}
+function logoMsg(t,bad){var el=document.getElementById('logoMsg');if(el){el.style.color=bad?'#ef4444':'#16a34a';el.textContent=t}}
+function simpanLogo(dataUrl){logoData=dataUrl;store.set('V20_logo',dataUrl);setLogo(dataUrl);db.collection('settings').doc('logo').set({data:dataUrl,ts:Date.now()}).then(function(){logoMsg('✅ Logo tersimpan!',false)}).catch(function(){logoMsg('⚠️ Lokal aja',true)})}
+function hapusLogo(){if(!confirm('Logo bawaan?'))return;logoData='';store.del('V20_logo');setLogo('');db.collection('settings').doc('logo').delete().catch(function(){})}
+function initLogo(){var dz=document.getElementById('dropzone'),fi=document.getElementById('logoFile');if(!dz)return;dz.onclick=function(){fi.click()};fi.onchange=function(){var f=fi.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){simpanLogo(e.target.result)};r.readAsDataURL(f)};if(logoData)setLogo(logoData)}
+initLogo();
+db.collection('settings').doc('logo').onSnapshot(function(d){if(d.exists&&d.data().data){logoData=d.data().data;store.set('V20_logo',logoData);setLogo(logoData)}},warn);
+function qrisMsg(t,bad){var el=document.getElementById('qrisMsg');if(el){el.style.color=bad?'#ef4444':'#16a34a';el.textContent=t}}
+function updateQrisStatus(){var el=document.getElementById('qrisStatus');if(el)el.textContent=qrisStr?('✅ Aktif '+qrisStr.substring(0,20)+'...'):'Belum diset';var inp=document.getElementById('qrisStrInput');if(inp&&qrisStr)inp.value=qrisStr}
+function simpanQrisStr(){var v=document.getElementById('qrisStrInput').value.trim().replace(/\s/g,'');if(v.length<100||v.indexOf('000201')!==0){qrisMsg('Tidak valid, harus 000201... panjang',true);return}qrisStr=v;store.set('STARLIGHT_QRIS_STR',v);db.collection('settings').doc('qris_str').set({str:v,ts:Date.now()}).then(function(){qrisMsg('✅ QRIS tersimpan!',false);updateQrisStatus()})}
+db.collection('settings').doc('qris_str').onSnapshot(function(d){if(d.exists&&d.data().str){qrisStr=d.data().str;store.set('STARLIGHT_QRIS_STR',qrisStr);updateQrisStatus()}},warn);
 updateQrisStatus();
-
-function gantiPinDariInput(){ var input=document.getElementById('newPinInput');var pinBaru=(input.value||'').trim(); if(pinBaru.length<4){alert('PIN minimal 4 digit!');return;} ADMIN_PIN=pinBaru;store.set('V20_pin',pinBaru); db.collection('settings').doc('pin').set({pin:pinBaru,updated_at:new Date().toISOString()}).catch(warn); document.getElementById('pinSekarang').textContent=pinBaru;input.value='';alert('✅ PIN diganti jadi: '+pinBaru); }
-function updatePinDisplay(){var el=document.getElementById('pinSekarang');if(el) el.textContent=ADMIN_PIN;}
-db.collection('settings').doc('pin').onSnapshot(function(doc){ if(doc.exists && doc.data().pin){ ADMIN_PIN=doc.data().pin;store.set('V20_pin',ADMIN_PIN);updatePinDisplay(); } },warn);
-
-var defMenus=[ {id:1, name:'Es Coffee Latte JUMBO', price:6000, cat:'minuman', icon:'🥤', stok:50}, {id:2, name:'Es Coffee Caramel Latte JUMBO', price:6000, cat:'minuman', icon:'🥤', stok:50}, {id:3, name:'Es Coffee Aren Latte Jumbo', price:6000, cat:'minuman', icon:'🥤', stok:50}, {id:4, name:'Es Coffee Machha Jumbo', price:6000, cat:'minuman', icon:'🥤', stok:50}, {id:5, name:'Es Coffee Mocca Jumbo', price:6000, cat:'minuman', icon:'🥤', stok:50}, {id:6, name:'Es Coffee Hazelnut Jumbo', price:6000, cat:'minuman', icon:'🥤', stok:50}, {id:7, name:'Es Coffee Butter Scotch Latte Jumbo', price:6000, cat:'minuman', icon:'🥤', stok:50}, {id:8, name:'Es Coffee Anggur Jumbo', price:6000, cat:'minuman', icon:'🥤', stok:50}, {id:9, name:'Es Coffee Tiramisu Jumbo', price:6000, cat:'minuman', icon:'🥤', stok:50}, {id:10, name:'Es Coffee Latte', price:5000, cat:'minuman', icon:'🧋', stok:50}, {id:11, name:'Es Coffee Caramel Late', price:5000, cat:'minuman', icon:'🧋', stok:50}, {id:12, name:'Es Coffee Aren latte', price:5000, cat:'minuman', icon:'🧋', stok:50}, {id:13, name:'Es Coffee Machha', price:5000, cat:'minuman', icon:'🧋', stok:50}, {id:14, name:'Es Coffee Mocca', price:5000, cat:'minuman', icon:'🧋', stok:50}, {id:15, name:'Es Coffee Hazelnut', price:5000, cat:'minuman', icon:'🧋', stok:50}, {id:16, name:'Es Coffee Butter Scotch', price:5000, cat:'minuman', icon:'🧋', stok:50}, {id:17, name:'Es Coffee Anggur', price:5000, cat:'minuman', icon:'🧋', stok:50}, {id:18, name:'Es Coffee Tiramisu', price:5000, cat:'minuman', icon:'🧋', stok:50}, {id:19, name:'Es Jeruk', price:5000, cat:'minuman', icon:'🧋', stok:50}, {id:20, name:'Es Teh', price:4000, cat:'minuman', icon:'🧋', stok:50}, {id:21, name:'Hot Coffee latte', price:4000, cat:'minuman', icon:'🍵', stok:50}, {id:22, name:'Hot Coffee maciato', price:4000, cat:'minuman', icon:'🍵', stok:50}, {id:23, name:'Hot Coffee aren', price:4000, cat:'minuman', icon:'🍵', stok:50}, {id:24, name:'Chicken Tiptop Original', price:6000, cat:'makanan', icon:'🐔', stok:50}, {id:25, name:'Paket 1 Tiptop', price:10000, cat:'makanan', icon:'🍱', stok:50}, {id:26, name:'Paket 2 Tiptop', price:12000, cat:'makanan', icon:'🍱', stok:50}, {id:27, name:'Kebab Buger Tiptop', price:10000, cat:'makanan', icon:'🌯', stok:50}, {id:28, name:'Kebab Jumbo Tiptop', price:13000, cat:'makanan', icon:'🌯', stok:50}, {id:29, name:'Kebab Mini Tiptop', price:8000, cat:'makanan', icon:'🌯', stok:50}, {id:30, name:'Extra Daging kebab', price:3000, cat:'makanan', icon:'🥩', stok:100}, {id:31, name:'Kebab Nasi', price:5000, cat:'makanan', icon:'🍚', stok:50}, {id:32, name:'Extra Telur', price:3000, cat:'makanan', icon:'🍳', stok:100} ];
+function gantiPin(){var p=document.getElementById('newPinInput').value.trim();if(p.length<4){alert('PIN min 4');return}ADMIN_PIN=p;store.set('V20_pin',p);db.collection('settings').doc('pin').set({pin:p,ts:Date.now()});document.getElementById('pinSekarang').textContent=p;alert('PIN diganti '+p)}
+db.collection('settings').doc('pin').onSnapshot(function(d){if(d.exists&&d.data().pin){ADMIN_PIN=d.data().pin;store.set('V20_pin',ADMIN_PIN);var el=document.getElementById('pinSekarang');if(el)el.textContent=ADMIN_PIN}},warn);
+var defMenus=[{id:1,name:'Es Coffee Latte JUMBO',price:6000,cat:'minuman',icon:'🥤',stok:50},{id:2,name:'Es Coffee Caramel Latte JUMBO',price:6000,cat:'minuman',icon:'🥤',stok:50},{id:3,name:'Es Coffee Aren Latte Jumbo',price:6000,cat:'minuman',icon:'🥤',stok:50},{id:4,name:'Es Coffee Machha Jumbo',price:6000,cat:'minuman',icon:'🥤',stok:50},{id:5,name:'Es Coffee Mocca Jumbo',price:6000,cat:'minuman',icon:'🥤',stok:50},{id:6,name:'Es Coffee Hazelnut Jumbo',price:6000,cat:'minuman',icon:'🥤',stok:50},{id:7,name:'Es Coffee Butter Scotch Jumbo',price:6000,cat:'minuman',icon:'🥤',stok:50},{id:8,name:'Es Coffee Anggur Jumbo',price:6000,cat:'minuman',icon:'🥤',stok:50},{id:9,name:'Es Coffee Tiramisu Jumbo',price:6000,cat:'minuman',icon:'🥤',stok:50},{id:10,name:'Es Coffee Latte',price:5000,cat:'minuman',icon:'🧋',stok:50},{id:11,name:'Es Coffee Caramel Late',price:5000,cat:'minuman',icon:'🧋',stok:50},{id:12,name:'Es Coffee Aren latte',price:5000,cat:'minuman',icon:'🧋',stok:50},{id:13,name:'Es Coffee Machha',price:5000,cat:'minuman',icon:'🧋',stok:50},{id:14,name:'Es Coffee Mocca',price:5000,cat:'minuman',icon:'🧋',stok:50},{id:15,name:'Es Coffee Hazelnut',price:5000,cat:'minuman',icon:'🧋',stok:50},{id:16,name:'Es Coffee Butter Scotch',price:5000,cat:'minuman',icon:'🧋',stok:50},{id:17,name:'Es Coffee Anggur',price:5000,cat:'minuman',icon:'🧋',stok:50},{id:18,name:'Es Coffee Tiramisu',price:5000,cat:'minuman',icon:'🧋',stok:50},{id:19,name:'Es Jeruk',price:5000,cat:'minuman',icon:'🧋',stok:50},{id:20,name:'Es Teh',price:4000,cat:'minuman',icon:'🧋',stok:50},{id:21,name:'Hot Coffee latte',price:4000,cat:'minuman',icon:'🍵',stok:50},{id:22,name:'Hot Coffee maciato',price:4000,cat:'minuman',icon:'🍵',stok:50},{id:23,name:'Hot Coffee aren',price:4000,cat:'minuman',icon:'🍵',stok:50},{id:24,name:'Chicken Tiptop Original',price:6000,cat:'makanan',icon:'🐔',stok:50},{id:25,name:'Paket 1 Tiptop',price:10000,cat:'makanan',icon:'🍱',stok:50},{id:26,name:'Paket 2 Tiptop',price:12000,cat:'makanan',icon:'🍱',stok:50},{id:27,name:'Kebab Buger Tiptop',price:10000,cat:'makanan',icon:'🌯',stok:50},{id:28,name:'Kebab Jumbo Tiptop',price:13000,cat:'makanan',icon:'🌯',stok:50},{id:29,name:'Kebab Mini Tiptop',price:8000,cat:'makanan',icon:'🌯',stok:50},{id:30,name:'Extra Daging kebab',price:3000,cat:'makanan',icon:'🥩',stok:100},{id:31,name:'Kebab Nasi',price:5000,cat:'makanan',icon:'🍚',stok:50},{id:32,name:'Extra Telur',price:3000,cat:'makanan',icon:'🍳',stok:100}];
 var menus=[],orders=[];
-try{menus=JSON.parse(store.get('V20_menus')||'[]')||[];}catch(e){menus=[];}
-try{orders=JSON.parse(store.get('V20_orders')||'[]')||[];}catch(e){orders=[];}
-function saveMenusLocal(){store.set('V20_menus',JSON.stringify(menus));}
-function saveOrdersLocal(){store.set('V20_orders',JSON.stringify(orders));}
+try{menus=JSON.parse(store.get('V20_menus')||'[]')}catch(e){menus=[]}
+try{orders=JSON.parse(store.get('V20_orders')||'[]')}catch(e){orders=[]}
+function saveMenusLocal(){store.set('V20_menus',JSON.stringify(menus))}
+function saveOrdersLocal(){store.set('V20_orders',JSON.stringify(orders))}
 var seeding=false;
-function cekSeed(){ if(seeding) return; seeding=true; db.collection('settings').doc('app').get().then(function(d){ if(d.exists&&d.data().seeded){seeding=false;return;} var b=db.batch(); defMenus.forEach(function(m){b.set(db.collection('menus').doc(String(m.id)),m);}); b.set(db.collection('settings').doc('app'),{seeded:true},{merge:true}); return b.commit().then(function(){seeding=false;}); }).catch(function(e){seeding=false;warn(e);}); }
-db.collection('menus').onSnapshot({includeMetadataChanges:true},function(snapshot){ var cloudMenus=[]; snapshot.forEach(function(doc){cloudMenus.push(doc.data());}); setStatus(snapshot.metadata.fromCache?'offline':'online'); if(cloudMenus.length===0&&!snapshot.metadata.fromCache) cekSeed(); cloudMenus.sort(function(a,b){return a.id-b.id;}); if(cloudMenus.length===0&&snapshot.metadata.fromCache&&menus.length>0) return; menus=cloudMenus; saveMenusLocal(); renderMenu(); renderStok(); },function(err){ warn(err); setStatus(err&&err.code=='permission-denied'?'error':'offline');});
-db.collection('orders').onSnapshot(function(snapshot){ var cloudOrders=[]; snapshot.forEach(function(doc){cloudOrders.push(doc.data());}); cloudOrders.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);}); orders=cloudOrders; saveOrdersLocal(); renderHistori(); },warn);
-function syncMenuToCloud(m){db.collection('menus').doc(String(m.id)).set(m).catch(warn);}
-function deleteMenuFromCloud(id){db.collection('menus').doc(String(id)).delete().catch(warn);}
+function cekSeed(){if(seeding)return;seeding=true;db.collection('settings').doc('app').get().then(function(d){if(d.exists&&d.data().seeded){seeding=false;return}var b=db.batch();defMenus.forEach(function(m){b.set(db.collection('menus').doc(String(m.id)),m)});b.set(db.collection('settings').doc('app'),{seeded:true},{merge:true});return b.commit()}).then(function(){seeding=false}).catch(function(){seeding=false})}
+db.collection('menus').onSnapshot({includeMetadataChanges:true},function(s){var cm=[];s.forEach(function(d){cm.push(d.data())});setStatus(s.metadata.fromCache?'offline':'online');if(cm.length===0&&!s.metadata.fromCache)cekSeed();cm.sort(function(a,b){return a.id-b.id});if(cm.length===0&&s.metadata.fromCache&&menus.length>0)return;menus=cm;saveMenusLocal();renderMenu();renderStok()},function(e){setStatus('offline')});
+db.collection('orders').onSnapshot(function(s){var co=[];s.forEach(function(d){co.push(d.data())});co.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)});orders=co;saveOrdersLocal();renderHistori()},warn);
 var cats=[{id:'all',label:'All'},{id:'makanan',label:'Makanan'},{id:'minuman',label:'Minuman'}];
-function findMenu(id){for(var i=0;i<menus.length;i++) if(menus[i].id==id) return menus[i];return null;}
-function findMenuIndex(id){for(var i=0;i<menus.length;i++) if(menus[i].id==id) return i;return -1;}
-function bukaApp(){document.getElementById('login-page').style.display='none';document.getElementById('app').style.display='block';document.getElementById('cartBar').className='cart-bar show';}
-function masukKaryawan(){bukaApp();document.getElementById('role-text').innerHTML='👨‍🍳 KARYAWAN';document.getElementById('dev-text').innerHTML=esc(device)+' - QRIS STATIS';document.getElementById('adminPanel').style.display='none';document.getElementById('karyawanBox').style.display='block';renderCats();renderMenu();renderCart();}
-function tampilPin(){var box=document.getElementById('pinBox');box.style.display='block';document.getElementById('pinMsg').innerHTML='';document.getElementById('pin').focus();}
-function masukAdmin(ev){if(ev) ev.preventDefault();var pinEl=document.getElementById('pin');if(pinEl.value!==ADMIN_PIN){document.getElementById('pinMsg').innerHTML='PIN salah!';pinEl.value='';pinEl.focus();return;}pinEl.value='';document.getElementById('pinBox').style.display='none';bukaApp();document.getElementById('role-text').innerHTML='👑 ADMIN';document.getElementById('dev-text').innerHTML=esc(device);document.getElementById('adminPanel').style.display='block';document.getElementById('karyawanBox').style.display='none';updatePinDisplay();renderCats();renderMenu();renderCart();renderHistori();renderStok();}
-function doLogout(){closeCart();document.getElementById('app').style.display='none';document.getElementById('cartBar').className='cart-bar';document.getElementById('login-page').style.display='flex';document.getElementById('pinBox').style.display='none';cart=[];document.getElementById('uang').value='';renderCart();}
-function renderCats(){var h='';for(var i=0;i<cats.length;i++){h+='<button class="cat '+(curCat==cats[i].id?'active':'')+'" onclick="setCat(\''+cats[i].id+'\')">'+cats[i].label+'</button>';}document.getElementById('catBox').innerHTML=h;}
-function setCat(c){curCat=c;renderCats();renderMenu();}
-function sisaStok(m){var q=0;for(var i=0;i<cart.length;i++) if(cart[i].id==m.id) q++;return m.stok-q;}
-function renderMenu(){var list=curCat=='all'?menus:menus.filter(function(m){return m.cat==curCat});var html='';for(var i=0;i<list.length;i++){var m=list[i],habis=m.stok<=0;html+='<div class="card '+(habis?'habiss':'')+'" onclick="addCart('+m.id+')"><div style="position:absolute;right:5px;top:5px;background:'+(habis?'#ef4444':'#ea580c')+';color:white;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px">'+(habis?'✕':'+')+'</div><div class="emoji">'+esc(m.icon)+'</div><b style="font-size:10px;min-height:26px;display:block">'+esc(m.name)+'</b><div style="color:#ea580c;font-weight:bold;font-size:11px">'+rp(m.price)+'</div><div style="font-size:8px;background:'+(habis?'#fecaca':'#f1f5f9')+';padding:2px 5px;border-radius:5px;margin-top:2px;display:inline-block">'+(habis?'HABIS':'Stok '+m.stok)+'</div></div>';}if(list.length==0) html='<div style="grid-column:1/-1;text-align:center;color:gray;padding:20px">Belum ada menu</div>';document.getElementById('menuBox').innerHTML=html;}
-function addCart(id){var f=findMenu(id);if(!f||f.stok<=0){alert('Habis!');return;}if(sisaStok(f)<=0){alert('Stok sisa '+f.stok);return;}cart.push({id:f.id,name:f.name,price:f.price,icon:f.icon,cat:f.cat});renderCart();if(cart.length==1) openCart();}
-function reduceCart(id){for(var i=cart.length-1;i>=0;i--){if(cart[i].id==id){cart.splice(i,1);break;}}renderCart();}
-function removeAllCartItem(id){cart=cart.filter(function(c){return c.id!=id;});renderCart();}
-function openCart(){renderCart();document.getElementById('detailSheet').className='detail-sheet open';document.getElementById('overlay').className='overlay open';}
-function closeCart(){document.getElementById('detailSheet').className='detail-sheet';document.getElementById('overlay').className='overlay';}
-function getUang(){return toInt(document.getElementById('uang').value.replace(/\D/g,''),0);}
-function formatUangInput(el){var digits=el.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');el.value=digits?parseInt(digits,10).toLocaleString('id-ID'):'';renderCart();}
-function cartTotal(){var t=0;for(var i=0;i<cart.length;i++) t+=cart[i].price;return t;}
-function uangPas(){var t=cartTotal();document.getElementById('uang').value=t?t.toLocaleString('id-ID'):'';renderCart();}
-function renderCart(){ var total=cartTotal(),grouped={},order=[],html=''; for(var i=0;i<cart.length;i++){var c=cart[i];if(!grouped[c.id]){grouped[c.id]={id:c.id,name:c.name,price:c.price,qty:0,icon:c.icon};order.push(c.id);}grouped[c.id].qty++;} for(var j=0;j<order.length;j++){var g=grouped[order[j]];html+='<div style="padding:8px 0;border-bottom:1px solid #eee"><div style="display:flex;justify-content:space-between"><div><b>'+esc(g.icon)+' '+esc(g.name)+'</b></div><button onclick="removeAllCartItem('+g.id+')" style="background:none;border:none">🗑️</button></div><div style="display:flex;justify-content:space-between;margin-top:4px"><span style="font-size:11px;color:gray">'+rp(g.price)+' x '+g.qty+' = '+rp(g.price*g.qty)+'</span><div style="display:flex;align-items:center;gap:6px"><button class="cart-btn" style="background:#fee2e2;color:#ef4444" onclick="reduceCart('+g.id+')">-</button><b style="min-width:15px;text-align:center">'+g.qty+'</b><button class="cart-btn" style="background:#fed7aa;color:#ea580c" onclick="addCart('+g.id+')">+</button></div></div></div>';} if(cart.length==0) html='<div style="text-align:center;color:gray;padding:10px">Kosong</div>'; document.getElementById('cartList').innerHTML=html;document.getElementById('cart-count').innerHTML=cart.length;document.getElementById('cc').innerHTML=cart.length;document.getElementById('total').innerHTML=rp(total); var selisih=getUang()-total;var box=document.getElementById('kembalian-box');var label=document.getElementById('kembalian-label');var valEl=document.getElementById('kembalian'); if(selisih<0){box.style.background='#fef2f2';box.style.borderColor='#fecaca';label.innerHTML='UANG KURANG';valEl.style.color='#ef4444';valEl.innerHTML='-'+rp(Math.abs(selisih));}else{box.style.background='#f0fdf4';box.style.borderColor='#bbf7d0';label.innerHTML='KEMBALIAN';valEl.style.color='#22c55e';valEl.innerHTML=rp(selisih);} if(document.getElementById('nomQRIS')){ document.getElementById('nomQRIS').innerText=total.toLocaleString('id-ID'); } }
-
-// === QRIS STATIS - TANPA UBAH-UBAH STRING ===
-function buatQrisStatis(){
-  if(!qrisStr){ alert('Setting QRIS dulu di Admin! Paste string 000201...'); return; }
-  if(cart.length==0){ alert('Keranjang kosong'); return; }
-  let total = cartTotal();
-  let qris = qrisStr.trim().replace(/\s/g,'');
-  // STATIS: pake string asli apa adanya, jangan diutak-atik
-  document.getElementById('nomQRIS').innerText = total.toLocaleString('id-ID');
-  document.getElementById('qrcode').innerHTML='';
-  new QRCode(document.getElementById('qrcode'), {text:qris, width:280, height:280, correctLevel: QRCode.CorrectLevel.M});
-  document.getElementById('qrisStringView').innerText = qris;
-  document.getElementById('qris-area').style.display='block';
-}
-// Biar kalo ada tombol lama yang masih manggil dinamis, tetap jalan ke statis
-function buatQrisDinamis(){ buatQrisStatis(); }
-function hideQRIS(){ document.getElementById('qris-area').style.display='none'; }
-
-function simpan(metode){
- if(cart.length==0){alert('Keranjang kosong');return;}
- var tot=cartTotal(); var uang=(metode.includes('QRIS')?tot:getUang());
- if(!metode.includes('QRIS') && uang<tot){alert('Uang kurang');return;}
- var grouped={};for(var i=0;i<cart.length;i++){grouped[cart[i].id]=(grouped[cart[i].id]||0)+1;}
- for(var id in grouped){var m=findMenu(id);if(!m){alert('Menu dihapus!');return;}if(m.stok<grouped[id]){alert('Stok '+m.name+' tinggal '+m.stok);return;}}
- var order={id:Date.now(),device:device,items:JSON.parse(JSON.stringify(cart)),total:tot,uang:uang,kembalian:uang-tot,created_at:new Date().toISOString(),metode:metode};
- var batch=db.batch();
- for(var id2 in grouped){batch.update(db.collection('menus').doc(String(id2)),{stok:firebase.firestore.FieldValue.increment(-grouped[id2])});}
- batch.set(db.collection('orders').doc(String(order.id)),order);
- batch.commit().catch(function(e){warn(e);});
- saveMenusLocal(); orders.unshift(order); saveOrdersLocal();
- document.getElementById('msg').innerHTML='✅ BERHASIL #'+order.id+' '+metode;cart=[];document.getElementById('uang').value='';renderCart();renderMenu();renderHistori();renderStok();
- if(msgTimer) clearTimeout(msgTimer);msgTimer=setTimeout(function(){document.getElementById('msg').innerHTML='';closeCart();hideQRIS();},1500);
-}
-
-function hapusTrxItem(id){if(!confirm('Hapus transaksi ini?')) return;orders=orders.filter(function(o){return o.id!=id;});saveOrdersLocal();db.collection('orders').doc(String(id)).delete().catch(warn);renderHistori();}
-function dateKey(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
-function dateLabel(d){return d.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});}
-function hapusHistoriPerHari(key){if(!confirm('Hapus histori tanggal ini?')) return;var target=orders.filter(function(o){return dateKey(new Date(o.created_at))==key;});orders=orders.filter(function(o){return dateKey(new Date(o.created_at))!=key;});saveOrdersLocal();for(var i=0;i<target.length;i+=400){var b=db.batch();target.slice(i,i+400).forEach(function(o){b.delete(db.collection('orders').doc(String(o.id)));});b.commit().catch(warn);}renderHistori();}
-function hapusHistori(){if(!confirm('Hapus SEMUA histori?')) return;var b=db.batch();orders.forEach(function(o){b.delete(db.collection('orders').doc(String(o.id)));});b.commit().catch(warn);orders=[];saveOrdersLocal();renderHistori();}
-function setFilter(f){filter=f;var ids=['hari_ini','kemarin','7_hari','semua'];for(var i=0;i<ids.length;i++){var el=document.getElementById('ff-'+ids[i]);if(el) el.className='filter';}document.getElementById('ff-'+f).className='filter active';renderHistori();}
-function getFiltered(){var filtered=[],now=new Date();now.setHours(0,0,0,0);var kemarin=new Date(now);kemarin.setDate(kemarin.getDate()-1);var tujuh=new Date(now);tujuh.setDate(tujuh.getDate()-6);for(var i=0;i<orders.length;i++){var d=new Date(orders[i].created_at);if(isNaN(d)) continue;if(filter=='hari_ini'){if(d>=now) filtered.push(orders[i]);}else if(filter=='kemarin'){if(d>=kemarin&&d<now) filtered.push(orders[i]);}else if(filter=='7_hari'){if(d>=tujuh) filtered.push(orders[i]);}else filtered.push(orders[i]);}return filtered;}
-function countItems(o){var u={},list=[];var items=Array.isArray(o.items)?o.items:[];for(var x=0;x<items.length;x++){var n=items[x].name;if(!(n in u)){u[n]=0;list.push(n);}u[n]++;}return list.map(function(n){return {name:n,qty:u[n]};});}
-function kirimLaporanWA(){ var filtered=getFiltered();if(filtered.length==0){alert('Tidak ada data!');return;} var noWA=ADMIN_WA;var totalSemua=0;var teks="📊 *LAPORAN CHICKEN TIPTOP* 👑🍗\n";teks+="Filter: *"+filter.toUpperCase().replace('_',' ')+"*\n";teks+="----------------------------------------\n\n"; for(var i=filtered.length-1;i>=0;i--){var o=filtered[i];var dt=new Date(o.created_at);var jam=dt.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});var tglP=dt.toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit'});totalSemua+=o.total||0;teks+="🕒 *"+jam+" - "+tglP+"* ["+(o.metode||'TUNAI')+"]\n";var li=countItems(o);for(var k=0;k<li.length;k++) teks+=" ▪️ "+li[k].name+" x"+li[k].qty+"\n";teks+="💰 Subtotal: *"+rp(o.total)+"*\n\n";} teks+="----------------------------------------\n";teks+="💵 *TOTAL: "+rp(totalSemua)+"*\n";teks+="📦 *Trx: "+filtered.length+"*\n";teks+="📱 *"+device+"*"; var url="https://wa.me/"+noWA+"?text="+encodeURIComponent(teks);var w=window.open(url,'_blank');if(!w) window.location.href=url; }
-function renderHistori(){ var filtered=getFiltered(),now=new Date();now.setHours(0,0,0,0);var totHari=0,countHari=0;for(var i=0;i<orders.length;i++) if(new Date(orders[i].created_at)>=now){totHari+=orders[i].total||0;countHari++;} var totF=0;for(var i2=0;i2<filtered.length;i2++) totF+=filtered[i2].total||0; document.getElementById('dash-hari').innerHTML=rp(totHari);document.getElementById('dash-count').innerHTML=countHari+' trx';document.getElementById('dash-filter').innerHTML=rp(totF); var el=document.getElementById('historiList');if(filtered.length==0){el.innerHTML='<div style="text-align:center;color:gray;padding:12px">Belum ada transaksi</div>';return;} var groups={},keys=[];for(var j=0;j<filtered.length;j++){var dd=new Date(filtered[j].created_at);var key=dateKey(dd);if(!groups[key]){groups[key]={label:dateLabel(dd),list:[]};keys.push(key);}groups[key].list.push(filtered[j]);} var html='';for(var g=0;g<keys.length;g++){var grp=groups[keys[g]],arr=grp.list,tot=0;for(var a=0;a<arr.length;a++) tot+=arr[a].total||0;html+='<div style="margin:10px 0;border-left:4px solid #ea580c;padding-left:8px"><div style="background:#fff7ed;border:1px solid #fed7aa;padding:6px 10px;border-radius:8px;margin-bottom:5px;display:flex;justify-content:space-between"><b style="font-size:11px">📅 '+esc(grp.label)+'</b><div style="display:flex;gap:6px"><b style="background:#22c55e;color:white;padding:3px 8px;border-radius:8px;font-size:10px">'+rp(tot)+'</b><button onclick="hapusHistoriPerHari(\''+keys[g]+'\')" style="background:#fee2e2;color:red;border:none;padding:3px 6px;border-radius:6px;font-size:10px">🗑️</button></div></div>';for(var b=0;b<arr.length;b++){var o=arr[b],dt=new Date(o.created_at);var jam=dt.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});var tglP=dt.toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit'});var items=countItems(o).map(function(x){return esc(x.name)+' x'+x.qty;}).join(', ');html+='<div style="border:1px solid #eee;padding:6px;border-radius:8px;margin-bottom:4px;background:white"><div style="display:flex;justify-content:space-between"><b style="font-size:11px">'+jam+' - '+tglP+' <small style="color:'+(o.metode&&o.metode.includes('QRIS')?'#0ea5e9':'#22c55e')+'">['+esc(o.metode||'TUNAI')+']</small></b><div style="display:flex;gap:6px"><b style="color:#ea580c">'+rp(o.total)+'</b><button onclick="hapusTrxItem('+Number(o.id)+')" style="background:none;border:none">🗑️</button></div></div><div style="font-size:10px;color:gray">'+items+'</div></div>';}html+='</div>';}el.innerHTML=html; }
-function editMenu(id,field,el){ var m=findMenu(id);if(!m) return; if(field=='price'||field=='stok') m[field]=Math.max(0,toInt(el.value,0)); else if(field=='name') m.name=el.value; else if(field=='icon') m.icon=el.value||'🍽️'; else if(field=='cat') m.cat=el.value; saveMenusLocal(); var upd={};upd[field]=m[field]; db.collection('menus').doc(String(id)).update(upd).catch(warn); renderMenu(); }
-function hapusMenu(id){ var idx=findMenuIndex(id);if(idx<0) return; if(!confirm('Hapus '+menus[idx].name+'?')) return; deleteMenuFromCloud(id); menus.splice(idx,1);cart=cart.filter(function(c){return c.id!=id;}); saveMenusLocal();renderMenu();renderStok();renderCart(); }
-function renderStok(){ var html=''; for(var i=0;i<menus.length;i++){ var m=menus[i]; html+='<div style="display:flex;gap:4px;align-items:center;border:1px solid #eee;padding:6px;border-radius:8px;margin-bottom:6px;background:#fff">'+ '<input type="text" value="'+esc(m.icon)+'" style="width:42px;text-align:center" onchange="editMenu('+m.id+',\'icon\',this)">'+ '<div style="flex:1"><input type="text" value="'+esc(m.name)+'" style="font-weight:bold" onchange="editMenu('+m.id+',\'name\',this)"><div style="display:flex;gap:4px;margin-top:2px"><input type="number" value="'+m.price+'" style="width:85px" onchange="editMenu('+m.id+',\'price\',this)"><input type="number" value="'+m.stok+'" style="width:60px" onchange="editMenu('+m.id+',\'stok\',this)"><select onchange="editMenu('+m.id+',\'cat\',this)"><option value="minuman"'+(m.cat=='minuman'?' selected':'')+'>Minuman</option><option value="makanan"'+(m.cat=='makanan'?' selected':'')+'>Makanan</option></select></div></div>'+ '<button onclick="hapusMenu('+m.id+')" style="background:#fee2e2;color:red;border:none;padding:6px 9px;border-radius:6px">🗑️</button></div>'; } if(menus.length==0) html='<div style="text-align:center;color:gray">Belum ada menu</div>'; document.getElementById('stokList').innerHTML=html; }
-function tambah(){ var n=document.getElementById('nm').value.trim(); var p=toInt(document.getElementById('hrg').value,0); var s=Math.max(0,toInt(document.getElementById('stk').value,50)); var ic=document.getElementById('ico').value.trim()||'🍽️'; var k=document.getElementById('kat').value; if(!n||p<=0){alert('Nama & harga wajib!');return;} var m={id:Date.now(),name:n,price:p,stok:s,icon:ic,cat:k}; menus.push(m);saveMenusLocal();syncMenuToCloud(m); document.getElementById('nm').value='';document.getElementById('hrg').value='';document.getElementById('stk').value='50';document.getElementById('ico').value=''; renderMenu();renderStok(); }
-function resetAll(){ if(!confirm('Reset stok semua ke 50?')) return; var batch=db.batch(); for(var i=0;i<menus.length;i++){menus[i].stok=50;batch.update(db.collection('menus').doc(String(menus[i].id)),{stok:50});} batch.commit().catch(warn); saveMenusLocal();renderMenu();renderStok(); }
+function findMenu(id){for(var i=0;i<menus.length;i++)if(menus[i].id==id)return menus[i];return null}
+function bukaApp(){document.getElementById('login-page').style.display='none';document.getElementById('app').style.display='block';document.getElementById('cartBar').className='cart-bar show'}
+function masukKaryawan(){bukaApp();document.getElementById('role-text').innerHTML='👨‍🍳 KARYAWAN';document.getElementById('dev-text').innerHTML=esc(device);document.getElementById('adminPanel').style.display='none';document.getElementById('karyawanBox').style.display='block';renderCats();renderMenu();renderCart()}
+function tampilPin(){document.getElementById('pinBox').style.display='block';document.getElementById('pin').focus()}
+function masukAdmin(ev){ev.preventDefault();var p=document.getElementById('pin');if(p.value!==ADMIN_PIN){document.getElementById('pinMsg').innerHTML='PIN salah!';p.value='';return}p.value='';bukaApp();document.getElementById('role-text').innerHTML='👑 ADMIN';document.getElementById('adminPanel').style.display='block';document.getElementById('karyawanBox').style.display='none';renderCats();renderMenu();renderCart();renderHistori();renderStok();updateQrisStatus()}
+function doLogout(){closeCart();document.getElementById('app').style.display='none';document.getElementById('cartBar').className='cart-bar';document.getElementById('login-page').style.display='flex';cart=[];renderCart()}
+function renderCats(){document.getElementById('catBox').innerHTML=cats.map(function(c){return '<button class="cat '+(curCat==c.id?'active':'')+'" onclick="setCat(\''+c.id+'\')">'+c.label+'</button>'}).join('')}
+function setCat(c){curCat=c;renderCats();renderMenu()}
+function sisaStok(m){var q=0;cart.forEach(function(c){if(c.id==m.id)q++});return m.stok-q}
+function renderMenu(){var list=curCat=='all'?menus:menus.filter(function(m){return m.cat==curCat});document.getElementById('menuBox').innerHTML=list.length?list.map(function(m){var h=m.stok<=0;return '<div class="card '+(h?'habiss':'')+'" onclick="addCart('+m.id+')"><div class="emoji">'+esc(m.icon)+'</div><b style="font-size:10px;min-height:26px;display:block">'+esc(m.name)+'</b><div style="color:#ea580c;font-weight:bold;font-size:11px">'+rp(m.price)+'</div><div style="font-size:8px">'+(h?'HABIS':'Stok '+m.stok)+'</div></div>'}).join(''):'<div style="grid-column:1/-1;text-align:center;color:gray;padding:20px">Belum ada menu</div>'}
+function addCart(id){var f=findMenu(id);if(!f||f.stok<=0){alert('Habis!');return}if(sisaStok(f)<=0){alert('Stok sisa '+f.stok);return}cart.push({id:f.id,name:f.name,price:f.price,icon:f.icon});renderCart();if(cart.length==1)openCart()}
+function reduceCart(id){for(var i=cart.length-1;i>=0;i--){if(cart[i].id==id){cart.splice(i,1);break}}renderCart()}
+function removeAllCartItem(id){cart=cart.filter(function(c){return c.id!=id});renderCart()}
+function openCart(){renderCart();document.getElementById('detailSheet').className='detail-sheet open';document.getElementById('overlay').className='overlay open'}
+function closeCart(){document.getElementById('detailSheet').className='detail-sheet';document.getElementById('overlay').className='overlay'}
+function getUang(){return toInt(document.getElementById('uang').value.replace(/\D/g,''),0)}
+function formatUang(el){var d=el.value.replace(/\D/g,'');el.value=d?parseInt(d,10).toLocaleString('id-ID'):'';renderCart()}
+function cartTotal(){var t=0;cart.forEach(function(c){t+=c.price});return t}
+function uangPas(){document.getElementById('uang').value=cartTotal().toLocaleString('id-ID');renderCart()}
+function renderCart(){var total=cartTotal(),g={},order=[];cart.forEach(function(c){if(!g[c.id]){g[c.id]={id:c.id,name:c.name,price:c.price,qty:0,icon:c.icon};order.push(c.id)}g[c.id].qty++});document.getElementById('cartList').innerHTML=cart.length?order.map(function(id){var x=g[id];return '<div style="padding:8px 0;border-bottom:1px solid #eee"><b>'+esc(x.icon)+' '+esc(x.name)+'</b> <button onclick="removeAllCartItem('+x.id+')" style="float:right;background:none;border:none">🗑️</button><div style="display:flex;justify-content:space-between"><span style="font-size:11px;color:gray">'+rp(x.price)+' x '+x.qty+' = '+rp(x.price*x.qty)+'</span><span><button class="cart-btn" onclick="reduceCart('+x.id+')">-</button> <b>'+x.qty+'</b> <button class="cart-btn" onclick="addCart('+x.id+')">+</button></span></div></div>'}).join(''):'<div style="text-align:center;color:gray;padding:10px">Kosong</div>';document.getElementById('cart-count').innerHTML=cart.length;document.getElementById('cc').innerHTML=cart.length;document.getElementById('total').innerHTML=rp(total);var s=getUang()-total;document.getElementById('kembalian-label').innerHTML=s<0?'UANG KURANG':'KEMBALIAN';document.getElementById('kembalian').innerHTML=(s<0?'-':'')+rp(Math.abs(s));document.getElementById('nomQRIS').innerText=total.toLocaleString('id-ID')}
+function buatQrisStatis(){if(!qrisStr){alert('Setting QRIS dulu di Admin!');return}if(!cart.length){alert('Keranjang kosong');return}document.getElementById('nomQRIS').innerText=cartTotal().toLocaleString('id-ID');document.getElementById('qrcode').innerHTML='';new QRCode(document.getElementById('qrcode'),{text:qrisStr.trim(),width:280,height:280,correctLevel:QRCode.CorrectLevel.M});document.getElementById('qris-area').style.display='block'}
+function hideQRIS(){document.getElementById('qris-area').style.display='none'}
+function simpan(metode){if(!cart.length){alert('Kosong');return}var tot=cartTotal(),uang=metode.indexOf('QRIS')>=0?tot:getUang();if(metode.indexOf('QRIS')<0&&uang<tot){alert('Uang kurang');return}var grouped={};cart.forEach(function(c){grouped[c.id]=(grouped[c.id]||0)+1});var order={id:Date.now(),device:device,items:JSON.parse(JSON.stringify(cart)),total:tot,uang:uang,kembalian:uang-tot,created_at:new Date().toISOString(),metode:metode};var batch=db.batch();Object.keys(grouped).forEach(function(id){batch.update(db.collection('menus').doc(String(id)),{stok:firebase.firestore.FieldValue.increment(-grouped[id])})});batch.set(db.collection('orders').doc(String(order.id)),order);batch.commit().catch(warn);orders.unshift(order);saveOrdersLocal();document.getElementById('msg').innerHTML='✅ BERHASIL '+metode;cart=[];document.getElementById('uang').value='';renderCart();renderMenu();renderHistori();setTimeout(function(){document.getElementById('msg').innerHTML='';closeCart();hideQRIS()},1500)}
+function dateKey(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function setFilter(f){filter=f;['hari_ini','kemarin','7_hari','semua'].forEach(function(x){document.getElementById('ff-'+x).className='filter'});document.getElementById('ff-'+f).className='filter active';renderHistori()}
+function getFiltered(){var now=new Date();now.setHours(0,0,0,0);var kem=new Date(now);kem.setDate(kem.getDate()-1);var tj=new Date(now);tj.setDate(tj.getDate()-6);return orders.filter(function(o){var d=new Date(o.created_at);if(filter=='hari_ini')return d>=now;if(filter=='kemarin')return d>=kem&&d<now;if(filter=='7_hari')return d>=tj;return true})}
+function countItems(o){var u={},list=[];(o.items||[]).forEach(function(it){if(!(it.name in u)){u[it.name]=0;list.push(it.name)}u[it.name]++});return list.map(function(n){return{name:n,qty:u[n]}})}
+function kirimWA(){var f=getFiltered();if(!f.length){alert('Tidak ada data');return}var tot=0,teks="📊 *LAPORAN CHICKEN TIPTOP*\nFilter: "+filter+"\n\n";f.slice().reverse().forEach(function(o){tot+=o.total;teks+="🕒 "+new Date(o.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+" ["+(o.metode||'TUNAI')+"]\n";countItems(o).forEach(function(x){teks+=" ▪️ "+x.name+" x"+x.qty+"\n"});teks+="💰 "+rp(o.total)+"\n\n"});teks+="💵 *TOTAL: "+rp(tot)+"* ("+f.length+" trx)";window.open("https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent(teks),'_blank')}
+function renderHistori(){var el=document.getElementById('historiList');if(!el)return;var f=getFiltered(),now=new Date();now.setHours(0,0,0,0);var th=0,ch=0;orders.forEach(function(o){if(new Date(o.created_at)>=now){th+=o.total;ch++}});var tf=0;f.forEach(function(o){tf+=o.total});document.getElementById('dash-hari').innerHTML=rp(th);document.getElementById('dash-count').innerHTML=ch+' trx';document.getElementById('dash-filter').innerHTML=rp(tf);el.innerHTML=f.length?f.map(function(o){return '<div style="border:1px solid #eee;padding:6px;border-radius:8px;margin-bottom:4px;background:white"><b style="font-size:11px">'+new Date(o.created_at).toLocaleString('id-ID')+' ['+esc(o.metode||'TUNAI')+']</b> <b style="float:right;color:#ea580c">'+rp(o.total)+'</b><div style="font-size:10px;color:gray">'+countItems(o).map(function(x){return esc(x.name)+' x'+x.qty}).join(', ')+'</div></div>'}).join(''):'<div style="text-align:center;color:gray;padding:12px">Belum ada transaksi</div>'}
+function editMenu(id,field,el){var m=findMenu(id);if(!m)return;m[field]=(field=='price'||field=='stok')?Math.max(0,toInt(el.value,0)):el.value;saveMenusLocal();var u={};u[field]=m[field];db.collection('menus').doc(String(id)).update(u).catch(warn);renderMenu()}
+function hapusMenu(id){if(!confirm('Hapus menu?'))return;db.collection('menus').doc(String(id)).delete();menus=menus.filter(function(m){return m.id!=id});saveMenusLocal();renderMenu();renderStok()}
+function renderStok(){var el=document.getElementById('stokList');if(!el)return;el.innerHTML=menus.map(function(m){return '<div style="display:flex;gap:4px;border:1px solid #eee;padding:6px;border-radius:8px;margin-bottom:6px"><input value="'+esc(m.icon)+'" style="width:42px;text-align:center" onchange="editMenu('+m.id+',\'icon\',this)"><div style="flex:1"><input value="'+esc(m.name)+'" onchange="editMenu('+m.id+',\'name\',this)"><div style="display:flex;gap:4px"><input type="number" value="'+m.price+'" onchange="editMenu('+m.id+',\'price\',this)"><input type="number" value="'+m.stok+'" onchange="editMenu('+m.id+',\'stok\',this)"><select onchange="editMenu('+m.id+',\'cat\',this)"><option value="minuman"'+(m.cat=='minuman'?' selected':'')+'>Minuman</option><option value="makanan"'+(m.cat=='makanan'?' selected':'')+'>Makanan</option></select></div></div><button onclick="hapusMenu('+m.id+')" style="background:#fee2e2;color:red;border:none;padding:6px;border-radius:6px">🗑️</button></div>'}).join('')}
+function tambah(){var n=document.getElementById('nm').value.trim(),p=toInt(document.getElementById('hrg').value,0);if(!n||p<=0){alert('Nama & harga wajib');return}var m={id:Date.now(),name:n,price:p,stok:toInt(document.getElementById('stk').value,50),icon:document.getElementById('ico').value||'🍽️',cat:document.getElementById('kat').value};menus.push(m);saveMenusLocal();db.collection('menus').doc(String(m.id)).set(m);renderMenu();renderStok()}
+function resetAll(){if(!confirm('Reset stok 50?'))return;var b=db.batch();menus.forEach(function(m){m.stok=50;b.update(db.collection('menus').doc(String(m.id)),{stok:50})});b.commit();saveMenusLocal();renderMenu();renderStok()}
+function hapusHistori(){if(!confirm('Hapus semua histori?'))return;orders.forEach(function(o){db.collection('orders').doc(String(o.id)).delete()});orders=[];saveOrdersLocal();renderHistori()}
 renderCart();
 </script>
-<script>setInterval(()=>{document.querySelectorAll('*').forEach(e=>{if(e.innerText=='Powered by Netlify')e.parentElement.style.display='none'})},500)</script>
 </body>
 </html>
